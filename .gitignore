@@ -1,0 +1,38 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/tmp/
+
+# Go
+vendor/
+*.prof
+go.work
+go.work.sum
+
+# Build output
+/build/
+/keygen
+/svc-jwt
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+.directory
+
+# Environment (contains JWT signing keys)
+.env
+.env.*
+!.env.example

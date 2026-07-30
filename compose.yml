@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: registry.access.redhat.com/hi/postgresql:18
+
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./config/postgresql:/docker-entrypoint-initdb.d/
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+    ports:
+      - "5432:5432"
+
+  gotrue:
+    image: ghcr.io/supabase/gotrue:v2.194.0
+
+    env_file:
+      - ./config/gotrue.env
+      - ./.env
+
+    ports:
+      - "9999:9999"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
